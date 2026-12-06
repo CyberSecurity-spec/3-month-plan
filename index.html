@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="План на 3 месяца: намаз, английский, тренировки. Интерактивный трекер привычек.">
+  <meta name="theme-color" content="#16362d">
+  <title>План на 3 месяца</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <a class="brand" href="#index" data-page="index.md">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M5 7c2-2 4-3 7-3s5 1 7 3"/><path d="M5 12c2-2 4-3 7-3s5 1 7 3"/><path d="M5 17c2-2 4-3 7-3s5 1 7 3"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>3 месяца</strong>
+            <small>план роста</small>
+          </span>
+        </a>
+
+        <p class="sidebar-label">Разделы</p>
+        <nav class="nav" id="nav" aria-label="Разделы плана">
+          <a class="nav-link" href="#index" data-page="index.md">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span class="nav-title">Главная</span>
+            <span class="nav-sub">цели и дашборд</span>
+          </a>
+          <a class="nav-link" href="#namaz" data-page="namaz.md">
+            <span class="nav-icon" aria-hidden="true">☾</span>
+            <span class="nav-title">Намаз</span>
+            <span class="nav-sub">дисциплина и чек-лист</span>
+          </a>
+          <a class="nav-link" href="#english" data-page="english.md">
+            <span class="nav-icon" aria-hidden="true">A</span>
+            <span class="nav-title">Английский</span>
+            <span class="nav-sub">A0 → A2 старт</span>
+          </a>
+          <a class="nav-link" href="#training" data-page="training.md">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span class="nav-title">Тренировки</span>
+            <span class="nav-sub">дом, вес, здоровье</span>
+          </a>
+          <a class="nav-link" href="#materials" data-page="materials.md">
+            <span class="nav-icon" aria-hidden="true">✦</span>
+            <span class="nav-title">Материалы</span>
+            <span class="nav-sub">ссылки и ресурсы</span>
+          </a>
+          <a class="nav-link" href="#tracker" data-page="tracker.md">
+            <span class="nav-icon" aria-hidden="true">◉</span>
+            <span class="nav-title">Трекер</span>
+            <span class="nav-sub">лог прогресса</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="sidebar-card-label">Сегодня</p>
+          <p class="today-date" id="todayDate"></p>
+          <div class="today-checks">
+            <label class="today-check"><input type="checkbox" data-daily="namaz"><span>Намаз</span></label>
+            <label class="today-check"><input type="checkbox" data-daily="english"><span>English</span></label>
+            <label class="today-check"><input type="checkbox" data-daily="training"><span>Тренировка</span></label>
+            <label class="today-check"><input type="checkbox" data-daily="sleep"><span>Сон 7+ ч</span></label>
+          </div>
+          <p class="today-progress"><span id="todayCount">0</span>/4 сегодня</p>
+        </div>
+
+        <p class="sidebar-note">Чекбоксы сохраняются в этом браузере.</p>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="topbar-eyebrow">Личный план</span>
+          <strong id="pageTitle">Главная</strong>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="resetPageBtn" type="button" title="Сбросить чекбоксы этой страницы">Сброс страницы</button>
+        </div>
+      </header>
+
+      <main class="content" id="content" tabindex="-1">
+        <div class="page-hero" id="pageHero">
+          <p class="page-hero-eyebrow" id="pageEyebrow">Дашборд</p>
+          <h1 id="pageHeading">План на 3 месяца</h1>
+          <p class="page-hero-sub" id="pageSub">Намаз, английский, тренировки — одна система на каждый день.</p>
+        </div>
+
+        <article class="doc" id="doc" aria-live="polite">
+          <div class="loading">Загрузка...</div>
+        </article>
+
+        <footer class="footer">
+          <span>3-month-plan</span>
+          <span class="footer-sep">·</span>
+          <span>прогресс сохраняется локально</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
