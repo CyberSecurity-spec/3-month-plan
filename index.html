@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('plan3m:theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="app" id="app">
@@ -87,6 +95,10 @@
           <strong id="pageTitle">Главная</strong>
         </div>
         <div class="topbar-actions">
+          <button class="ghost-btn theme-btn" id="themeBtn" type="button" aria-label="Переключить тему" aria-pressed="false" title="Тёмная тема">
+            <span class="theme-btn-icon" id="themeBtnIcon" aria-hidden="true">☾</span>
+            <span class="theme-btn-text" id="themeBtnText">Тема</span>
+          </button>
           <button class="ghost-btn" id="resetPageBtn" type="button" title="Сбросить чекбоксы этой страницы">Сброс страницы</button>
         </div>
       </header>

@@ -49,6 +49,7 @@
   var DEFAULT_PAGE = "index.md";
   var STORAGE_PREFIX = "plan3m:";
   var DAILY_KEY = STORAGE_PREFIX + "daily";
+  var THEME_KEY = STORAGE_PREFIX + "theme";
 
   var state = { page: DEFAULT_PAGE, cache: {} };
 
@@ -293,6 +294,42 @@
     try { localStorage.setItem(key, value); } catch (e) {}
   }
 
+  function preferredTheme() {
+    var saved = storageGet(THEME_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+    return "light";
+  }
+
+  function applyTheme(theme, persist) {
+    var safe = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", safe);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", safe === "dark" ? "#141d1b" : "#16362d");
+    var btn = byId("themeBtn");
+    var icon = byId("themeBtnIcon");
+    var text = byId("themeBtnText");
+    var isDark = safe === "dark";
+    if (btn) {
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.setAttribute("title", isDark ? "Светлая тема" : "Тёмная тема");
+      btn.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
+    }
+    if (icon) icon.textContent = isDark ? "☀" : "☾";
+    if (text) text.textContent = isDark ? "Светлая" : "Тёмная";
+    if (persist) storageSet(THEME_KEY, safe);
+  }
+
+  function bindTheme() {
+    applyTheme(preferredTheme(), false);
+    var btn = byId("themeBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    });
+  }
+
   function pageStorageKey(page) { return STORAGE_PREFIX + "page:" + page; }
 
   function collectChecks() {
@@ -532,6 +569,7 @@
 
   function init() {
     setTodayDate();
+    bindTheme();
     initDaily();
     bindSidebar();
     bindLinks();
